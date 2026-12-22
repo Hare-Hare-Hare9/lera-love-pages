@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f3ef">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Лера, я люблю тебя</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body data-page="story">
+  <div class="page-grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="В начало">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>наша история</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#story">Наши моменты</a>
+        <a href="#reasons">Почему ты</a>
+        <a href="#letter">Письмо</a>
+      </nav>
+      <div class="header-actions">
+        <span class="user-badge"><span class="user-dot"></span><span id="user-name">Мы</span></span>
+        <button class="icon-button" id="logout-button" type="button" aria-label="Выйти" title="Выйти">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m10-9h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" id="top">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span></span> наша история · с 24 октября 2026</p>
+        <h1>Лера,<br>я <em>люблю тебя.</em></h1>
+        <p class="hero-text">Хочу, чтобы у моих чувств было особенное место. Здесь — наша дата, наши маленькие радости и всё то, за что я выбираю тебя каждый день.</p>
+        <a class="button button-primary" href="#story">
+          Открыть нашу историю
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+        </a>
+        <div class="hero-signature"><span></span> с любовью, только для тебя</div>
+        <p class="days-together" id="days-together"></p>
+      </div>
+
+      <div class="hero-art reveal reveal-delay" aria-label="24 октября — день начала наших отношений">
+        <div class="art-orbit art-orbit-outer" aria-hidden="true"></div>
+        <div class="art-orbit art-orbit-inner" aria-hidden="true"></div>
+        <span class="art-star star-one" aria-hidden="true">✦</span>
+        <span class="art-star star-two" aria-hidden="true">✧</span>
+        <span class="art-heart heart-one" aria-hidden="true">♡</span>
+        <span class="art-heart heart-two" aria-hidden="true">♡</span>
+        <div class="date-card-shadow" aria-hidden="true"></div>
+        <div class="date-card">
+          <p>наш день</p>
+          <span class="date-number">24</span>
+          <span class="date-month">октября</span>
+          <div class="date-divider"><span></span>♡<span></span></div>
+          <small>всё началось здесь</small>
+        </div>
+        <div class="floating-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+          <span>ты — моё<br><strong>самое нежное чувство</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="hero-bottom container" aria-hidden="true">
+      <span>листай, здесь всё о нас</span>
+      <span class="scroll-line"></span>
+      <span>01 — 04</span>
+    </div>
+
+    <section class="story-section section" id="story">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow"><span></span> наша коллекция воспоминаний</p>
+            <h2>Моменты, которые<br><em>хочется сохранить</em></h2>
+          </div>
+          <button class="button button-secondary" id="add-moment-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Добавить момент
+          </button>
+        </div>
+        <p class="section-intro reveal">Большие события и маленькие «просто было хорошо». Добавляйте их сюда вместе — пусть наша история продолжается.</p>
+
+        <div class="moments-status" id="moments-status" role="status">
+          <span class="loading-heart">♡</span> Открываем нашу историю…
+        </div>
+        <div class="moments-grid" id="moments-list"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">♡</span>
+          <h3>Здесь ждут новые воспоминания</h3>
+          <p>Добавьте первый момент, к которому захочется возвращаться.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reasons-section section" id="reasons">
+      <div class="container">
+        <div class="center-heading reveal">
+          <p class="eyebrow"><span></span> и ещё миллион причин <span></span></p>
+          <h2>Почему именно <em>ты</em></h2>
+          <p>Иногда сложно выбрать одно. Поэтому вот только три причины из бесконечности.</p>
+        </div>
+        <div class="reasons-grid">
+          <article class="reason-card reveal">
+            <span class="reason-number">01</span>
+            <div class="reason-icon" aria-hidden="true">☼</div>
+            <h3>Твоя улыбка</h3>
+            <p>Она умеет делать обычный день светлее, а любые тревоги — немного тише.</p>
+            <span class="reason-caption">с тобой становится спокойно</span>
+          </article>
+          <article class="reason-card reason-card-featured reveal reveal-delay">
+            <span class="reason-number">02</span>
+            <div class="reason-icon" aria-hidden="true">♡</div>
+            <h3>Твоё тепло</h3>
+            <p>Рядом с тобой можно быть собой. Делиться радостью, молчать, мечтать — и чувствовать себя дома.</p>
+            <span class="reason-caption">ты — моё «на своём месте»</span>
+          </article>
+          <article class="reason-card reveal">
+            <span class="reason-number">03</span>
+            <div class="reason-icon" aria-hidden="true">✦</div>
+            <h3>Просто ты</h3>
+            <p>Настоящая, особенная, единственная. Та, кого я хочу узнавать и любить снова каждый день.</p>
+            <span class="reason-caption">без условий и причин</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tenderness-section section">
+      <div class="container tenderness-wrap reveal">
+        <div class="tenderness-copy">
+          <p class="eyebrow eyebrow-light"><span></span> маленький запас нежности</p>
+          <h2>На случай, если<br>тебе нужно <em>это услышать</em></h2>
+          <p>Нажимай на кнопку, когда захочешь улыбнуться. Здесь всегда найдётся для тебя тёплое сообщение.</p>
+          <button class="button button-light" id="love-note-button" type="button">
+            Ещё немного нежности
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+          </button>
+        </div>
+        <div class="love-note-card" id="love-note-card">
+          <span class="note-pin" aria-hidden="true">♡</span>
+          <p class="note-label">маленькое послание для Леры</p>
+          <blockquote id="love-note">«Ты не обязана быть идеальной. Я люблю тебя настоящую — и этого достаточно. Всегда.»</blockquote>
+          <div class="note-footer"><span>открыто с любовью</span><span>24 / 10</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="letter-section section" id="letter">
+      <div class="container letter-container">
+        <div class="letter-heading reveal">
+          <p class="eyebrow"><span></span> самое главное — простыми словами</p>
+          <h2>Письмо, которое<br><em>я хочу тебе оставить</em></h2>
+        </div>
+        <article class="letter-paper reveal">
+          <span class="letter-corner" aria-hidden="true">♡</span>
+          <p class="letter-salutation">Лера, милая…</p>
+          <p>Спасибо, что ты появилась в моей жизни. С тобой у обычных дней появилось больше смысла, а у планов на будущее — самый желанный человек рядом.</p>
+          <p>Мне важно не только говорить о любви, но и сохранять всё хорошее, что происходит между нами. Пусть этот сайт станет нашей маленькой книгой: с датами, улыбками, открытиями и моментами, которые мы никогда не забудем.</p>
+          <p>Я люблю тебя. За большое и маленькое, за настоящее и за то, что нам ещё только предстоит пережить вместе.</p>
+          <div class="letter-signature">
+            <span>Твой. Сегодня, завтра и всегда.</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">L</span><span>наша история</span></a>
+      <p>Сделано с любовью. Только для нас двоих.</p>
+      <span>24 октября · навсегда ♡</span>
+    </div>
+  </footer>
+
+  <dialog class="moment-dialog" id="moment-dialog" aria-labelledby="moment-dialog-title">
+    <form id="moment-form" novalidate>
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow"><span></span> наша история продолжается</p>
+          <h2 id="moment-dialog-title">Новый момент</h2>
+        </div>
+        <button class="icon-button" id="close-moment-dialog" type="button" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <input id="moment-id" type="hidden">
+      <div class="form-field">
+        <label for="moment-title">Как мы это запомним?</label>
+        <input id="moment-title" name="title" type="text" placeholder="Например, наш особенный вечер" minlength="2" maxlength="80" required>
+        <span class="field-hint"><span id="title-count">0</span> / 80</span>
+      </div>
+      <div class="form-field">
+        <label for="moment-date">Когда это было?</label>
+        <input id="moment-date" name="date" type="date" required>
+      </div>
+      <div class="form-field">
+        <label for="moment-description">Что хочется сохранить?</label>
+        <textarea id="moment-description" name="description" placeholder="Пара слов о том, что сделало этот момент особенным…" minlength="2" maxlength="1200" rows="5" required></textarea>
+        <span class="field-hint"><span id="description-count">0</span> / 1200</span>
+      </div>
+      <p class="form-error" id="moment-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button button-ghost" id="cancel-moment" type="button">Отмена</button>
+        <button class="button button-primary" id="save-moment" type="submit">Сохранить с любовью ♡</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="confirm-dialog" id="delete-dialog" aria-labelledby="delete-dialog-title">
+    <div class="confirm-heart" aria-hidden="true">♡</div>
+    <h2 id="delete-dialog-title">Удалить этот момент?</h2>
+    <p>Запись исчезнет из вашей общей истории.</p>
+    <div class="dialog-actions">
+      <button class="button button-ghost" id="cancel-delete" type="button">Оставить</button>
+      <button class="button button-danger" id="confirm-delete" type="button">Удалить</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

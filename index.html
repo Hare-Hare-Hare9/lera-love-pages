@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f3ef">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Наша история — вход</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body data-page="login" class="login-body">
+  <main class="login-layout">
+    <section class="login-welcome" aria-label="Наше особенное место">
+      <a class="brand brand-light" href="./index.html" aria-label="Наша история">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>наша история</span>
+      </a>
+      <div class="login-welcome-content">
+        <p class="eyebrow eyebrow-light"><span></span> только для нас двоих</p>
+        <h1>Здесь живёт<br>наша <em>нежность.</em></h1>
+        <p>Маленький мир, в котором мы сохраняем самые важные мгновения друг для друга.</p>
+      </div>
+      <div class="login-date" aria-label="Наша дата — 24 октября">
+        <span class="login-date-number">24</span>
+        <span class="login-date-line"></span>
+        <span>октября<br><small>наш особенный день</small></span>
+      </div>
+      <span class="login-orbit orbit-one" aria-hidden="true"></span>
+      <span class="login-orbit orbit-two" aria-hidden="true"></span>
+      <svg class="login-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-form-wrap">
+        <div class="login-mobile-brand">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span>наша история</span>
+        </div>
+        <p class="eyebrow"><span></span> добро пожаловать</p>
+        <h2>С возвращением</h2>
+        <p class="login-subtitle">Войдите, чтобы открыть нашу историю.</p>
+
+        <form id="login-form" class="login-form" novalidate>
+          <label for="username">Логин</label>
+          <div class="input-shell">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/></svg>
+            <input id="username" name="username" type="text" autocomplete="username" placeholder="Ваш логин" maxlength="40" required autofocus>
+          </div>
+          <label for="password">Пароль</label>
+          <div class="input-shell">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Ваш пароль" maxlength="200" required>
+            <button class="password-toggle" id="password-toggle" type="button" aria-label="Показать пароль">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <p class="form-error" id="login-error" role="alert" hidden></p>
+          <button class="button button-primary login-submit" type="submit">
+            <span>Открыть нашу историю</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+        </form>
+        <p class="login-footnote"><span aria-hidden="true">♡</span> Два логина. Одна история. Только мы.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

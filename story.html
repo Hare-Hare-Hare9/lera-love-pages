@@ -164,6 +164,9 @@
           <h2>Открой, когда…</h2>
           <p>Здесь нет случайных слов. Каждая открытка ждёт своего момента — выбирай ту, которая нужна тебе сейчас.</p>
         </div>
+        <div class="postcards-actions">
+          <button class="button button-primary" id="add-postcard-button" type="button" hidden>Добавить свою открытку +</button>
+        </div>
         <div class="postcards-grid">
           <button class="postcard reveal" type="button" data-postcard="miss">
             <span class="postcard-number">открытка 01</span>
@@ -301,6 +304,38 @@
     <h2 id="postcard-title">Для тебя</h2>
     <p id="postcard-text"></p>
     <span class="postcard-signature">С любовью, твой Максим</span>
+    <button class="button button-danger postcard-delete" id="delete-custom-postcard" type="button" hidden>Удалить мою открытку</button>
+  </dialog>
+
+  <dialog class="letter-dialog" id="custom-postcard-dialog" aria-labelledby="custom-postcard-dialog-title">
+    <form id="custom-postcard-form" novalidate>
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow"><span></span> твои слова в нужный момент</p>
+          <h2 id="custom-postcard-dialog-title">Новая открытка</h2>
+        </div>
+        <button class="icon-button" id="close-custom-postcard-dialog" type="button" aria-label="Закрыть создание открытки">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="form-field">
+        <label for="custom-postcard-title">Когда Лере открыть?</label>
+        <input id="custom-postcard-title" type="text" maxlength="60" placeholder="Например, когда захочешь услышать мой голос" required>
+      </div>
+      <div class="form-field">
+        <label for="custom-postcard-summary">Короткая подпись</label>
+        <input id="custom-postcard-summary" type="text" maxlength="120" placeholder="Пара нежных слов на обложке" required>
+      </div>
+      <div class="form-field">
+        <label for="custom-postcard-text">Текст открытки</label>
+        <textarea id="custom-postcard-text" maxlength="2000" placeholder="Напиши здесь всё, что хочешь ей сказать…" required></textarea>
+      </div>
+      <p class="form-error" id="custom-postcard-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button button-ghost" id="cancel-custom-postcard" type="button">Отмена</button>
+        <button class="button button-primary" type="submit">Сохранить открытку ♡</button>
+      </div>
+    </form>
   </dialog>
 
   <dialog class="letter-dialog" id="letter-dialog" aria-labelledby="letter-dialog-title">

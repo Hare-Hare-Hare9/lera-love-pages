@@ -355,6 +355,21 @@
   font-size: 11px;
 }
 
+.postcards-actions {
+  margin: -20px 0 32px;
+  text-align: center;
+}
+
+.postcard-custom {
+  border-style: dashed;
+  border-color: #cfa8ae;
+}
+
+.postcard-delete {
+  margin-top: 24px;
+  font-size: 11px;
+}
+
 @media (max-width: 850px) {
   .postcards-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

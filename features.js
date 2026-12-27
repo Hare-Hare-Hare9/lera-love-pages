@@ -3,6 +3,7 @@ function setupPersonalFeatures() {
 
   const DREAMS_KEY = 'lera_love_dreams_v1';
   const LETTER_KEY = 'lera_love_letter_v1';
+  const POSTCARDS_KEY = 'lera_custom_postcards_v1';
   const defaultLetter = `Спасибо, что ты появилась в моей жизни. С тобой у обычных дней появилось больше смысла, а у планов на будущее — самый желанный человек рядом.
 
 Мне важно не только говорить о любви, но и сохранять всё хорошее, что происходит между нами. Пусть этот сайт станет нашей маленькой книгой: с датами, улыбками, открытиями и моментами, которые мы никогда не забудем.
@@ -46,9 +47,18 @@ function setupPersonalFeatures() {
   ];
 
   const postcardDialog = document.querySelector('#postcard-dialog');
+  const customPostcardDialog = document.querySelector('#custom-postcard-dialog');
   const letterDialog = document.querySelector('#letter-dialog');
   const toast = document.querySelector('#toast');
   let toastTimer;
+  let canEditPostcards = false;
+  let activePostcardId = null;
+  let customPostcards = [];
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(POSTCARDS_KEY));
+    if (Array.isArray(saved)) customPostcards = saved;
+  } catch {}
 
   function showFeatureToast(message) {
     clearTimeout(toastTimer);
@@ -62,22 +72,105 @@ function setupPersonalFeatures() {
     document.body.classList.remove('dialog-open');
   }
 
-  for (const dialog of [postcardDialog, letterDialog]) {
+  for (const dialog of [postcardDialog, customPostcardDialog, letterDialog]) {
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) closeFeatureDialog(dialog);
     });
     dialog.addEventListener('cancel', () => document.body.classList.remove('dialog-open'));
   }
 
-  for (const button of document.querySelectorAll('[data-postcard]')) {
-    button.addEventListener('click', () => {
-      const postcard = postcards[button.dataset.postcard];
-      document.querySelector('#postcard-title').textContent = postcard.title;
-      document.querySelector('#postcard-text').textContent = postcard.text;
-      postcardDialog.showModal();
-      document.body.classList.add('dialog-open');
-    });
+  function getPostcard(id) {
+    return postcards[id] || customPostcards.find((postcard) => postcard.id === id);
   }
+
+  function openPostcard(id) {
+    const postcard = getPostcard(id);
+    if (!postcard) return;
+    activePostcardId = id;
+    document.querySelector('#postcard-title').textContent = postcard.title;
+    document.querySelector('#postcard-text').textContent = postcard.text;
+    document.querySelector('#delete-custom-postcard').hidden = !canEditPostcards || !id.startsWith('custom-');
+    postcardDialog.showModal();
+    document.body.classList.add('dialog-open');
+  }
+
+  for (const button of document.querySelectorAll('[data-postcard]')) {
+    button.addEventListener('click', () => openPostcard(button.dataset.postcard));
+  }
+
+  function renderCustomPostcards() {
+    for (const card of document.querySelectorAll('.postcard-custom')) card.remove();
+    const grid = document.querySelector('.postcards-grid');
+    for (const postcard of customPostcards) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'postcard postcard-custom is-visible';
+      button.dataset.postcard = postcard.id;
+      const number = document.createElement('span');
+      number.className = 'postcard-number';
+      number.textContent = 'открытка от Максима';
+      const title = document.createElement('h3');
+      title.textContent = postcard.title;
+      const summary = document.createElement('p');
+      summary.textContent = postcard.summary;
+      const open = document.createElement('span');
+      open.className = 'postcard-open';
+      open.textContent = 'Открыть письмо →';
+      button.append(number, title, summary, open);
+      button.addEventListener('click', () => openPostcard(postcard.id));
+      grid.append(button);
+    }
+  }
+
+  document.querySelector('#add-postcard-button').addEventListener('click', () => {
+    if (!canEditPostcards) return;
+    document.querySelector('#custom-postcard-form').reset();
+    document.querySelector('#custom-postcard-error').hidden = true;
+    customPostcardDialog.showModal();
+    document.body.classList.add('dialog-open');
+    document.querySelector('#custom-postcard-title').focus();
+  });
+
+  document.querySelector('#close-custom-postcard-dialog').addEventListener('click', () => closeFeatureDialog(customPostcardDialog));
+  document.querySelector('#cancel-custom-postcard').addEventListener('click', () => closeFeatureDialog(customPostcardDialog));
+
+  document.querySelector('#custom-postcard-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!canEditPostcards) return;
+    const title = document.querySelector('#custom-postcard-title').value.trim();
+    const summary = document.querySelector('#custom-postcard-summary').value.trim();
+    const text = document.querySelector('#custom-postcard-text').value.trim();
+    if (title.length < 3 || summary.length < 3 || text.length < 20) {
+      const error = document.querySelector('#custom-postcard-error');
+      error.textContent = 'Заполни название и подпись, а в письме оставь хотя бы 20 символов.';
+      error.hidden = false;
+      return;
+    }
+    customPostcards.push({ id: `custom-${crypto.randomUUID()}`, title, summary, text });
+    localStorage.setItem(POSTCARDS_KEY, JSON.stringify(customPostcards));
+    renderCustomPostcards();
+    closeFeatureDialog(customPostcardDialog);
+    showFeatureToast('Твоя открытка сохранена на этом устройстве ♡');
+  });
+
+  document.querySelector('#delete-custom-postcard').addEventListener('click', () => {
+    if (!canEditPostcards || !activePostcardId.startsWith('custom-')) return;
+    customPostcards = customPostcards.filter((postcard) => postcard.id !== activePostcardId);
+    localStorage.setItem(POSTCARDS_KEY, JSON.stringify(customPostcards));
+    renderCustomPostcards();
+    closeFeatureDialog(postcardDialog);
+    showFeatureToast('Открытка удалена.');
+  });
+
+  renderCustomPostcards();
+
+  api('/api/session').then((session) => {
+    canEditPostcards = session.authenticated && session.user.username === 'me';
+    document.querySelector('#add-postcard-button').hidden = !canEditPostcards;
+  }).catch(() => {
+    canEditPostcards = false;
+    document.querySelector('#add-postcard-button').hidden = true;
+  });
 
   document.querySelector('#close-postcard-dialog').addEventListener('click', () => closeFeatureDialog(postcardDialog));
 

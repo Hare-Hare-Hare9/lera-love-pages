@@ -8,7 +8,9 @@
   <title>Лера, я люблю тебя</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./features.css">
   <script src="./app.js" defer></script>
+  <script src="./features.js" defer></script>
 </head>
 <body data-page="story">
   <div class="page-grain" aria-hidden="true"></div>
@@ -21,6 +23,8 @@
       <nav class="main-nav" aria-label="Основная навигация">
         <a href="#story">Наши моменты</a>
         <a href="#reasons">Почему ты</a>
+        <a href="#postcards">Открытки</a>
+        <a href="#dreams">Мечты</a>
         <a href="#letter">Письмо</a>
       </nav>
       <div class="header-actions">
@@ -71,7 +75,7 @@
     <div class="hero-bottom container" aria-hidden="true">
       <span>листай, здесь всё о нас</span>
       <span class="scroll-line"></span>
-      <span>01 — 04</span>
+      <span>01 — 06</span>
     </div>
 
     <section class="story-section section" id="story">
@@ -153,18 +157,91 @@
       </div>
     </section>
 
+    <section class="postcards-section section" id="postcards">
+      <div class="container">
+        <div class="center-heading reveal">
+          <p class="eyebrow"><span></span> маленькие письма в нужный момент <span></span></p>
+          <h2>Открой, когда…</h2>
+          <p>Здесь нет случайных слов. Каждая открытка ждёт своего момента — выбирай ту, которая нужна тебе сейчас.</p>
+        </div>
+        <div class="postcards-grid">
+          <button class="postcard reveal" type="button" data-postcard="miss">
+            <span class="postcard-number">открытка 01</span>
+            <h3>Ты скучаешь</h3>
+            <p>Когда хочется оказаться рядом прямо сейчас.</p>
+            <span class="postcard-open">Открыть письмо →</span>
+          </button>
+          <button class="postcard reveal reveal-delay" type="button" data-postcard="sad">
+            <span class="postcard-number">открытка 02</span>
+            <h3>Тебе грустно</h3>
+            <p>Можно не улыбаться. Можно быть собой.</p>
+            <span class="postcard-open">Открыть письмо →</span>
+          </button>
+          <button class="postcard reveal" type="button" data-postcard="doubt">
+            <span class="postcard-number">открытка 03</span>
+            <h3>Ты сомневаешься в себе</h3>
+            <p>Напомню, какой человек ты для меня.</p>
+            <span class="postcard-open">Открыть письмо →</span>
+          </button>
+          <button class="postcard reveal" type="button" data-postcard="hard">
+            <span class="postcard-number">открытка 04</span>
+            <h3>День был трудным</h3>
+            <p>Сегодня можно меньше. Сегодня можно отдохнуть.</p>
+            <span class="postcard-open">Открыть письмо →</span>
+          </button>
+          <button class="postcard reveal reveal-delay" type="button" data-postcard="sleep">
+            <span class="postcard-number">открытка 05</span>
+            <h3>Не получается уснуть</h3>
+            <p>Пусть мысли станут тише, а ночь — добрее.</p>
+            <span class="postcard-open">Открыть письмо →</span>
+          </button>
+          <button class="postcard reveal" type="button" data-postcard="hug">
+            <span class="postcard-number">открытка 06</span>
+            <h3>Нужны объятия</h3>
+            <p>Просто маленькая нежность без повода.</p>
+            <span class="postcard-open">Открыть письмо →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="dreams-section section" id="dreams">
+      <div class="container dreams-layout">
+        <div class="dreams-heading reveal">
+          <p class="eyebrow"><span></span> наше будущее начинается с мечты</p>
+          <h2>Что мы ещё<br><em>сделаем вместе</em></h2>
+          <p>Добавляй сюда маленькие и большие желания. Отмечай исполненное — пусть у нас всегда будет что-то доброе впереди.</p>
+          <div class="dreams-progress">
+            <span class="dreams-progress-label" id="dreams-progress-label">0 из 6 исполнено</span>
+            <div class="dreams-progress-track"><span class="dreams-progress-value" id="dreams-progress-value"></span></div>
+          </div>
+        </div>
+        <div class="dreams-panel reveal reveal-delay">
+          <form class="dream-form" id="dream-form">
+            <input id="dream-input" type="text" maxlength="140" placeholder="Например, провести вечер под звёздами" aria-label="Новая совместная мечта" required>
+            <button class="button button-primary" type="submit">Добавить мечту +</button>
+          </form>
+          <ul class="dreams-list" id="dreams-list"></ul>
+          <p class="dreams-note">Планы и отметки сохраняются на этом устройстве.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="letter-section section" id="letter">
       <div class="container letter-container">
         <div class="letter-heading reveal">
           <p class="eyebrow"><span></span> самое главное — простыми словами</p>
           <h2>Письмо, которое<br><em>я хочу тебе оставить</em></h2>
+          <button class="button button-secondary letter-edit-button" id="edit-letter-button" type="button">Изменить письмо ♡</button>
         </div>
         <article class="letter-paper reveal">
           <span class="letter-corner" aria-hidden="true">♡</span>
           <p class="letter-salutation">Лера, милая…</p>
-          <p>Спасибо, что ты появилась в моей жизни. С тобой у обычных дней появилось больше смысла, а у планов на будущее — самый желанный человек рядом.</p>
-          <p>Мне важно не только говорить о любви, но и сохранять всё хорошее, что происходит между нами. Пусть этот сайт станет нашей маленькой книгой: с датами, улыбками, открытиями и моментами, которые мы никогда не забудем.</p>
-          <p>Я люблю тебя. За большое и маленькое, за настоящее и за то, что нам ещё только предстоит пережить вместе.</p>
+          <div id="letter-body">
+            <p>Спасибо, что ты появилась в моей жизни. С тобой у обычных дней появилось больше смысла, а у планов на будущее — самый желанный человек рядом.</p>
+            <p>Мне важно не только говорить о любви, но и сохранять всё хорошее, что происходит между нами. Пусть этот сайт станет нашей маленькой книгой: с датами, улыбками, открытиями и моментами, которые мы никогда не забудем.</p>
+            <p>Я люблю тебя. За большое и маленькое, за настоящее и за то, что нам ещё только предстоит пережить вместе.</p>
+          </div>
           <div class="letter-signature">
             <span>Твой. Сегодня, завтра и всегда.</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
@@ -212,6 +289,38 @@
       <div class="dialog-actions">
         <button class="button button-ghost" id="cancel-moment" type="button">Отмена</button>
         <button class="button button-primary" id="save-moment" type="submit">Сохранить с любовью ♡</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="postcard-dialog" id="postcard-dialog" aria-labelledby="postcard-title">
+    <button class="icon-button" id="close-postcard-dialog" type="button" aria-label="Закрыть открытку">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <span class="postcard-dialog-heart" aria-hidden="true">♡</span>
+    <h2 id="postcard-title">Для тебя</h2>
+    <p id="postcard-text"></p>
+    <span class="postcard-signature">С любовью, твой Максим</span>
+  </dialog>
+
+  <dialog class="letter-dialog" id="letter-dialog" aria-labelledby="letter-dialog-title">
+    <form id="letter-form">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow"><span></span> слова, которые идут от сердца</p>
+          <h2 id="letter-dialog-title">Твоё письмо для Леры</h2>
+        </div>
+        <button class="icon-button" id="close-letter-dialog" type="button" aria-label="Закрыть редактор">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <textarea id="letter-editor" maxlength="5000" aria-label="Текст письма для Леры" required></textarea>
+      <p class="letter-dialog-note">Абзацы будут разделены пустой строкой. Письмо сохранится на этом устройстве.</p>
+      <p class="form-error" id="letter-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="letter-restore" id="restore-letter" type="button">Вернуть исходный текст</button>
+        <button class="button button-ghost" id="cancel-letter" type="button">Отмена</button>
+        <button class="button button-primary" type="submit">Сохранить письмо ♡</button>
       </div>
     </form>
   </dialog>

@@ -1,0 +1,429 @@
+.postcards-section {
+  background: var(--paper);
+}
+
+.postcards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.postcard {
+  position: relative;
+  min-height: 225px;
+  padding: 29px 26px 24px;
+  overflow: hidden;
+  border: 1px solid #e5d6d2;
+  border-radius: 19px;
+  color: var(--ink);
+  background: #fffaf5;
+  cursor: pointer;
+  text-align: left;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.postcard::after {
+  content: "♡";
+  position: absolute;
+  right: 19px;
+  bottom: 8px;
+  color: #efd9d8;
+  font-family: var(--serif);
+  font-size: 64px;
+  line-height: 1;
+  transform: rotate(-12deg);
+}
+
+.postcard:hover {
+  border-color: #d5b5b9;
+  box-shadow: 0 17px 40px rgba(85, 49, 59, .07);
+  transform: translateY(-4px) rotate(-.5deg);
+}
+
+.postcard-number {
+  display: block;
+  margin-bottom: 25px;
+  color: #b7959a;
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.postcard h3 {
+  max-width: 230px;
+  margin-bottom: 13px;
+  color: var(--rose-dark);
+  font-size: 27px;
+  line-height: 1.15;
+}
+
+.postcard p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #9b8187;
+  font-family: var(--serif);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.postcard-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 21px;
+  color: var(--rose);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.postcard-dialog {
+  width: min(580px, calc(100% - 32px));
+  padding: 55px 52px 42px;
+  border: 1px solid #e7d4cf;
+  border-radius: 4px;
+  color: var(--ink);
+  background: #fffaf3;
+  box-shadow: 0 28px 85px rgba(54, 32, 38, .2);
+  text-align: center;
+}
+
+.postcard-dialog::before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border: 1px solid #eadbd5;
+  pointer-events: none;
+}
+
+.postcard-dialog .icon-button {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 2;
+}
+
+.postcard-dialog-heart {
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 49px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  color: #f8e9e6;
+  background: var(--rose);
+  font-family: var(--serif);
+  font-size: 27px;
+}
+
+.postcard-dialog h2 {
+  margin-bottom: 20px;
+  color: var(--rose-dark);
+  font-size: 37px;
+}
+
+.postcard-dialog p {
+  margin: 0;
+  color: #765f65;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.postcard-signature {
+  display: block;
+  margin-top: 28px;
+  color: var(--rose);
+  font-family: var(--serif);
+  font-size: 15px;
+  font-style: italic;
+}
+
+.dreams-section {
+  border-top: 1px solid var(--line);
+  background: #f5efea;
+}
+
+.dreams-layout {
+  display: grid;
+  grid-template-columns: .78fr 1.22fr;
+  gap: 75px;
+  align-items: start;
+}
+
+.dreams-heading {
+  position: sticky;
+  top: 35px;
+}
+
+.dreams-heading h2 {
+  margin-bottom: 24px;
+  font-size: clamp(43px, 4.5vw, 59px);
+  letter-spacing: -.04em;
+}
+
+.dreams-heading > p:not(.eyebrow) {
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 15px;
+}
+
+.dreams-progress {
+  margin-top: 30px;
+}
+
+.dreams-progress-label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--rose);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.dreams-progress-track {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e4d4d2;
+}
+
+.dreams-progress-value {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--rose);
+  transition: width .35s ease;
+}
+
+.dreams-panel {
+  padding: 33px 35px;
+  border: 1px solid #e5d7d1;
+  border-radius: 21px;
+  background: rgba(255, 253, 251, .8);
+}
+
+.dream-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.dream-form input {
+  min-width: 0;
+  flex: 1;
+  height: 48px;
+  padding: 0 15px;
+  border: 1px solid #e2d4d0;
+  border-radius: 11px;
+  color: var(--ink);
+  background: #fffaf6;
+  font-size: 13px;
+  outline: none;
+}
+
+.dream-form input:focus {
+  border-color: #c99fa6;
+  box-shadow: 0 0 0 4px rgba(165, 95, 109, .07);
+}
+
+.dream-form .button {
+  min-height: 48px;
+  padding-inline: 18px;
+}
+
+.dreams-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dream-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid #eee1dc;
+}
+
+.dream-item label {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 12px;
+  color: #69575c;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.dream-item input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--rose);
+  cursor: pointer;
+}
+
+.dream-item.is-done label {
+  color: #b39b9f;
+  text-decoration: line-through;
+}
+
+.dream-remove {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #b79ca1;
+  background: transparent;
+  cursor: pointer;
+  font-size: 21px;
+}
+
+.dream-remove:hover {
+  color: var(--rose-dark);
+  background: var(--blush-light);
+}
+
+.dreams-note {
+  margin: 18px 0 0;
+  color: #b1989c;
+  font-size: 10px;
+  text-align: center;
+}
+
+.letter-edit-button {
+  margin-top: 25px;
+}
+
+.letter-dialog {
+  width: min(680px, calc(100% - 32px));
+  max-height: calc(100vh - 40px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #e6d6d0;
+  border-radius: 22px;
+  background: var(--white);
+}
+
+.letter-dialog form {
+  padding: 34px 38px 30px;
+}
+
+.letter-dialog textarea {
+  width: 100%;
+  min-height: 330px;
+  padding: 17px;
+  border: 1px solid #e3d4ce;
+  border-radius: 12px;
+  color: var(--ink);
+  background: #fffaf5;
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.8;
+  outline: none;
+  resize: vertical;
+}
+
+.letter-dialog textarea:focus {
+  border-color: #c99fa6;
+  box-shadow: 0 0 0 4px rgba(165, 95, 109, .07);
+}
+
+.letter-dialog-note {
+  margin: 10px 0 0;
+  color: #ad989c;
+  font-size: 10px;
+}
+
+.letter-restore {
+  margin-right: auto;
+  padding: 8px 0;
+  border: 0;
+  color: #a5858b;
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+@media (max-width: 850px) {
+  .postcards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dreams-layout {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .dreams-heading {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .postcards-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .postcard {
+    min-height: 0;
+    padding: 24px;
+  }
+
+  .postcard-number {
+    margin-bottom: 16px;
+  }
+
+  .postcard-dialog {
+    padding: 48px 27px 32px;
+  }
+
+  .postcard-dialog h2 {
+    font-size: 31px;
+  }
+
+  .postcard-dialog p {
+    font-size: 15px;
+  }
+
+  .dreams-panel {
+    padding: 23px 19px;
+  }
+
+  .dream-form {
+    flex-direction: column;
+  }
+
+  .dream-form .button {
+    width: 100%;
+  }
+
+  .dream-item label {
+    font-size: 14px;
+  }
+
+  .letter-dialog form {
+    padding: 27px 21px;
+  }
+
+  .letter-dialog .dialog-actions {
+    flex-wrap: wrap;
+  }
+
+  .letter-restore {
+    width: 100%;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+}
